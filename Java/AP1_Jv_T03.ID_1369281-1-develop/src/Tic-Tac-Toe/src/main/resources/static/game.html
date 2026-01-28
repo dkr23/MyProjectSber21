@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tic-Tac-Toe Game</title>
+    <style>
+        .board { display: grid; grid-template-columns: repeat(3, 50px); gap: 2px; }
+        .cell { width: 50px; height: 50px; border: 1px solid #000; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .cell.x { background-color: #ffcccc; }
+        .cell.o { background-color: #ccccff; }
+    </style>
+</head>
+<body>
+<h1>Tic-Tac-Toe Game</h1>
+
+<div>
+    <button onclick="createGame()">Create New Game</button>
+    <div>Game ID: <span id="gameId">-</span></div>
+</div>
+
+<div id="board" class="board" style="display: none;">
+    <!-- Клетки будут созданы динамически -->
+</div>
+
+<div id="status"></div>
+<div id="result"></div>
+
+<script>
+    let currentGameId = null;
+    let currentBoard = [[0,0,0],[0,0,0],[0,0,0]];
+
+    async function createGame() {
+        try {
+            const response = await fetch('/game/new', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            });
+            const game = await response.json();
+
+            currentGameId = game.id;
+            currentBoard = game.board;
+
+            document.getElementById('gameId').textContent = currentGameId;
+            document.getElementById('status').textContent = 'Status: ' + game.status;
+            document.getElementById('board').style.display = 'grid';
+
+            renderBoard();
+        } catch (error) {
+            document.getElementById('result').innerHTML = 'Error: ' + error;
+        }
+    }
+
+    function renderBoard() {
+        const board = document.getElementById('board');
+        board.innerHTML = '';
+
+        for (let i = 0; i < 3; i++) {
+            for (let j = 0; j < 3; j++) {
+                const cell = document.createElement('div');
+                cell.className = 'cell';
+                cell.textContent = getSymbol(currentBoard[i][j]);
+                cell.onclick = () => makeMove(i, j);
+                board.appendChild(cell);
+            }
+        }
+    }
+
+    function getSymbol(value) {
+        return value === 1 ? 'X' : value === 2 ? 'O' : '';
+    }
+
+    async function makeMove(row, col) {
+        if (currentBoard[row][col] !== 0) return; // Клетка уже занята
+
+        // Создаем копию доски с нашим ходом
+        const newBoard = JSON.parse(JSON.stringify(currentBoard));
+        newBoard[row][col] = 1; // Ход игрока
+
+        try {
+            const response = await fetch(`/game/${currentGameId}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ board: newBoard })
+            });
+
+            if (response.ok) {
+                const game = await response.json();
+                currentBoard = game.board;
+                document.getElementById('status').textContent = 'Status: ' + game.status;
+                renderBoard();
+
+                if (game.status !== 'IN_PROGRESS') {
+                    document.getElementById('result').innerHTML = `Game finished: ${game.status}`;
+                }
+            } else {
+                const error = await response.json();
+                document.getElementById('result').innerHTML = `Error: ${error.message}`;
+            }
+        } catch (error) {
+            document.getElementById('result').innerHTML = 'Error: ' + error;
+        }
+    }
+</script>
+</body>
+</html>

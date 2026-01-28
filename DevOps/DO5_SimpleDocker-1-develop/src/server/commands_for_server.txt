@@ -1,0 +1,6 @@
+gcc -o mini_server mini_server.c -lfcgi 
+spawn-fcgi -p 8080 ./mini_server
+sudo nginx -c /home/gilesbur/DO5_SimpleDocker-1/src/server/nginx/nginx.conf
+sudo curl http://localhost:81
+sudo docker build -t my_mini_server:1.0 .
+sudo dockle my_mini_server:1.0

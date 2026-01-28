@@ -1,0 +1,52 @@
+[
+  {
+    "playerName": "Player",
+    "level": 7,
+    "treasures": 754
+  },
+  {
+    "playerName": "Player",
+    "level": 2,
+    "treasures": 176
+  },
+  {
+    "playerName": "Player",
+    "level": 2,
+    "treasures": 156
+  },
+  {
+    "playerName": "Player",
+    "level": 3,
+    "treasures": 148
+  },
+  {
+    "playerName": "Player",
+    "level": 2,
+    "treasures": 146
+  },
+  {
+    "playerName": "Player",
+    "level": 2,
+    "treasures": 120
+  },
+  {
+    "playerName": "Player",
+    "level": 2,
+    "treasures": 110
+  },
+  {
+    "playerName": "Player",
+    "level": 2,
+    "treasures": 100
+  },
+  {
+    "playerName": "Player",
+    "level": 2,
+    "treasures": 90
+  },
+  {
+    "playerName": "Player",
+    "level": 1,
+    "treasures": 20
+  }
+]

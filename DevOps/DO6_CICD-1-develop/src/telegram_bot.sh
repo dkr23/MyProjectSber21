@@ -1,0 +1,11 @@
+#!/bin/bash
+
+chmod +x "$0"
+
+TELEGRAM_BOT_TOKEN="7830528489:AAH0rrt223RC16oK7_lBXei71D27C6RMl1U"
+TELEGRAM_USER_ID="1004740017"
+
+URL="https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage"
+TEXT="Project: $CI_PROJECT_NAME%0A%0AJob name: $CI_JOB_NAME%0A%0AStatus: $CI_JOB_STATUS"
+
+curl -s -d "chat_id=$TELEGRAM_USER_ID&disable_web_page_preview=1&text=$TEXT" $URL > /dev/null

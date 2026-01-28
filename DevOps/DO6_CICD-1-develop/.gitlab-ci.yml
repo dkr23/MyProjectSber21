@@ -1,0 +1,65 @@
+stages:
+  - build
+  - style
+  - test
+  - deploy
+
+building:
+  stage: build
+  tags:
+    - Cicd
+  script:
+    - apt-get update -o Acquire::Check-Valid-Until=false
+    - apt-get install -y build-essential clang-format curl
+    - cd src/cat
+    - make s21_cat
+    - cd ../grep
+    - make s21_grep
+  after_script:
+    - bash src/telegram_bot.sh
+  artifacts:
+    paths:
+      - src/cat/s21_cat
+      - src/grep/s21_grep
+    expire_in: 30 days
+
+style: 
+  stage: style
+  tags:
+    - Cicd
+  script: 
+    - apt-get update -o Acquire::Check-Valid-Until=false
+    - apt-get install -y clang-format git curl
+    - cd src/cat
+    - clang-format -style=Google
+    - clang-format -i *.c *.h
+    - cd ../grep
+    - clang-format -style=Google
+    - clang-format -i *.c *.h
+  after_script:
+    - bash src/telegram_bot.sh
+
+test: 
+  stage: test
+  tags:
+    - Cicd
+  script: 
+    - apt-get update -o Acquire::Check-Valid-Until=false
+    - apt-get install -y build-essential clang-format curl
+    - cd src/cat
+    - make test
+    - cd ../grep
+    - make test
+  after_script:
+    - bash src/telegram_bot.sh
+
+deploy:
+  stage: deploy
+  tags:
+    - Cicd
+  script:
+    - apt-get update && apt-get install -y openssh-client curl
+    - bash deploy.sh  
+  when: manual       # Запуск вручную     
+  after_script:
+    - bash src/telegram_bot.sh    

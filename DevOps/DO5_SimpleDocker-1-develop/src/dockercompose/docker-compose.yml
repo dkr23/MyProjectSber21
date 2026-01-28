@@ -1,0 +1,10 @@
+version: '3'
+services:
+  server:
+    build: /home/gilesbur/DO5_SimpleDocker-1/src/dockercompose
+  nginx:
+    image: nginx:latest
+    ports:
+      - "80:8080"
+    volumes:
+      - ./nginx1.conf:/etc/nginx/nginx.conf

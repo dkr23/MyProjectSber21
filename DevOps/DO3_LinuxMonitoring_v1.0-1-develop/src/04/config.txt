@@ -1,0 +1,6 @@
+# Индексы: 0 - белый, 1 - красный, 2 - зеленый, 3 - синий, 4 - розовый, 5 - черный
+column1_background=5
+column1_font_color=2
+column2_background=4
+column2_font_color=5
+

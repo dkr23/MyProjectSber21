@@ -1,0 +1,2 @@
+rootProject.name = "exercide1"
+
